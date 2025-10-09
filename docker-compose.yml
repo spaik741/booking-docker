@@ -32,13 +32,14 @@ services:
       - "9411:9411"
 
   postgres:
-    image: "postgres:17.6"
+    image: "postgres:16.1"
     container_name: "postgres"
     ports:
-      - "5432:5432"
+      - "15432:5432"
     environment:
-      - POSTGRES_USER=user
-      - POSTGRES_PASSWORD=password
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: provider_service_db
     volumes:
       - ./postgresql/init.sql:/docker-entrypoint-initdb.d/init.sql
       - ./db-data:/var/lib/postgresql/data
