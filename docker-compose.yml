@@ -1,3 +1,4 @@
+version: '3.8'
 
 services:
 
@@ -32,6 +33,7 @@ services:
       - "9411:9411"
 
   postgres:
+#    image: "postgres:18"
     image: "postgres:16.1"
     container_name: "postgres"
     ports:
@@ -39,9 +41,10 @@ services:
     environment:
       POSTGRES_USER: user
       POSTGRES_PASSWORD: password
-      POSTGRES_DB: provider_service_db
+#      POSTGRES_DB: provider_service_db
     volumes:
       - ./postgresql/init.sql:/docker-entrypoint-initdb.d/init.sql
+#      - ./db-data:/var/lib/postgresql/18/docker
       - ./db-data:/var/lib/postgresql/data
 
 #  # Мониторинг
