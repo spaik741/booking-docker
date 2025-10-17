@@ -11,7 +11,7 @@ services:
       MONGO_INITDB_ROOT_PASSWORD: password
       MONGO_INITDB_DATABASE: booking
     ports:
-      - 27017:27017
+      - "27017:27017"
     volumes:
       - ./mongo_data:/data/db
 
@@ -46,6 +46,30 @@ services:
       - ./postgresql/init.sql:/docker-entrypoint-initdb.d/init.sql
 #      - ./db-data:/var/lib/postgresql/18/docker
       - ./db-data:/var/lib/postgresql/data
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:24.0
+    container_name: keycloak
+    environment:
+      KEYCLOAK_ADMIN: admin
+      KEYCLOAK_ADMIN_PASSWORD: admin
+      KC_METRICS_ENABLED: true
+      KC_DB: dev-file
+      KC_HOSTNAME: localhost
+      KC_HOSTNAME_STRICT: false
+      KC_HTTP_ENABLED: true
+      KC_HTTP_PORT: 8080
+    volumes:
+      - keycloak-data:/opt/keycloak/data
+    ports:
+      - "8080:8080"
+    command: start-dev
+    restart: unless-stopped
+
+volumes:
+  keycloak-data:
+
+
 
 #  # Мониторинг
 #  prometheus:
